@@ -1,0 +1,25 @@
+.dialog-content {
+  display: grid;
+  width: min(640px, 78vw);
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+mat-checkbox {
+  margin-top: -4px;
+}
+
+button mat-icon {
+  margin-right: 6px;
+}
+
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

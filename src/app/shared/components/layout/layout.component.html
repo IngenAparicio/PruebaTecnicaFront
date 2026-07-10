@@ -1,0 +1,73 @@
+<mat-sidenav-container class="layout-shell">
+  <mat-sidenav
+    class="sidebar"
+    [opened]="isSidebarOpen()"
+    mode="over"
+    fixedInViewport
+    (closedStart)="isSidebarOpen.set(false)"
+  >
+    <div class="brand">
+      <mat-icon>analytics</mat-icon>
+      <span>Auditorías</span>
+    </div>
+
+    <mat-nav-list>
+      @for (item of navItems; track item.route) {
+        <a
+          mat-list-item
+          [routerLink]="item.route"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+          (click)="closeMobileSidebar()"
+        >
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="header">
+      <button
+        mat-icon-button
+        type="button"
+        class="mobile-menu"
+        aria-label="Abrir menú"
+        (click)="isSidebarOpen.set(true)"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <div class="header-title">
+        <mat-icon>verified</mat-icon>
+        <span>Gestión de atenciones</span>
+      </div>
+    </mat-toolbar>
+
+    <div class="desktop-sidebar">
+      <div class="brand">
+        <mat-icon>analytics</mat-icon>
+        <span>Auditorías</span>
+      </div>
+
+      <mat-nav-list >
+        @for (item of navItems; track item.route) {
+          <a
+            mat-list-item
+            [routerLink]="item.route"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+          >
+            <mat-icon matListItemIcon class="brandWhite">{{ item.icon }}</mat-icon>
+            <span matListItemTitle class="brandWhite">{{ item.label }}</span>
+          </a>
+        }
+      </mat-nav-list>
+    </div>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

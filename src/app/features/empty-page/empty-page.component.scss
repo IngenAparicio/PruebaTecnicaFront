@@ -1,0 +1,25 @@
+.empty-page {
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  color: #58677c;
+}
+
+.empty-page mat-icon {
+  width: 56px;
+  height: 56px;
+  font-size: 56px;
+  color: #78909c;
+}
+
+h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+}

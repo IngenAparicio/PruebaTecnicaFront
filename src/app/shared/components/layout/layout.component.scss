@@ -1,0 +1,91 @@
+.layout-shell {
+  min-height: 100vh;
+  background: #f6f8fb;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 64px;
+  padding: 0 24px;
+  border-bottom: 1px solid #dbe2ea;
+  background: #ffffff;
+  color: #172033;
+}
+
+.header-title,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.brand {
+  height: 64px;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.sidebar,
+.desktop-sidebar {
+  width: 264px;
+  background: #172033;
+  color: #ffffff;
+}
+
+.sidebar a,
+.desktop-sidebar a {
+  margin: 4px 12px;
+  border-radius: 8px;
+  color: #d9e2ef;
+}
+
+.active-link {
+  background: rgba(66, 133, 244, 0.18);
+  color: #ffffff;
+}
+
+.desktop-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  display: none;
+}
+
+.content {
+  min-height: calc(100vh - 64px);
+  padding: 24px;
+}
+
+.mobile-menu {
+  margin-right: 8px;
+}
+
+@media (min-width: 960px) {
+  .mobile-menu {
+    display: none;
+  }
+
+  .header {
+    margin-left: 264px;
+  }
+
+  .desktop-sidebar {
+    display: block;
+  }
+
+  .content {
+    margin-left: 264px;
+    padding: 32px;
+  }
+
+  .brandWhite{
+    color: #ffffffbe!important;
+  }
+
+}

@@ -1,0 +1,74 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h1>Atenciones y Auditorías</h1>
+    </div>
+
+    <button mat-flat-button color="primary" type="button" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Nuevo Registro
+    </button>
+  </div>
+
+  <div class="table-panel">
+    @if (isLoading()) {
+      <div class="loading-state">
+        <mat-spinner diameter="44" />
+      </div>
+    } @else {
+      <div class="table-scroll">
+        <table mat-table [dataSource]="registros()" class="registro-table">
+          <ng-container matColumnDef="DocumentoPaciente">
+            <th mat-header-cell *matHeaderCellDef>Documento Paciente</th>
+            <td mat-cell *matCellDef="let registro">{{ registro.documentoPaciente }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="CodigoDiagnostico">
+            <th mat-header-cell *matHeaderCellDef>Código Diagnostico</th>
+            <td mat-cell *matCellDef="let registro">{{ registro.codigoDiagnostico }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fecha">
+            <th mat-header-cell *matHeaderCellDef>Fecha</th>
+            <td mat-cell *matCellDef="let registro">{{ registro.fechaAtencion | date: 'dd/MM/yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="requiereAuditoria">
+            <th mat-header-cell *matHeaderCellDef>Requiere Auditoría</th>
+            <td mat-cell *matCellDef="let registro">
+              <span class="status" [class.status-yes]="registro.requiereAuditoria">
+                {{ registro.requiereAuditoria ? 'Sí' : 'No' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let registro">
+              <div class="actions">
+                <button mat-stroked-button color="primary" type="button" (click)="openEditDialog(registro)">
+                  <mat-icon>edit</mat-icon>
+                  Editar
+                </button>
+                <button mat-stroked-button color="warn" type="button" (click)="deleteRegistro(registro)">
+                  <mat-icon>delete</mat-icon>
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+
+        @if (!registros().length) {
+          <div class="empty-state">
+            <mat-icon>assignment</mat-icon>
+            <span>No hay registros para mostrar.</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
