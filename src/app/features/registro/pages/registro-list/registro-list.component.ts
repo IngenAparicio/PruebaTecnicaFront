@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
+import { ApiResponseError } from '../../../../core/models/api-response-error.model';
 import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
 import {
   RegistroDialogComponent,
@@ -57,6 +58,8 @@ export class RegistroListComponent implements OnInit {
       this.registroService.crear(payload).subscribe(() => {
         this.showSuccess('Registro creado correctamente.');
         this.loadRegistros();
+      }, (error: unknown) => {
+        this.showError(error);
       });
     });
   }
@@ -70,6 +73,8 @@ export class RegistroListComponent implements OnInit {
       this.registroService.actualizar(payload).subscribe(() => {
         this.showSuccess('Registro actualizado correctamente.');
         this.loadRegistros();
+      }, (error: unknown) => {
+        this.showError(error);
       });
     });
   }
@@ -89,6 +94,8 @@ export class RegistroListComponent implements OnInit {
       .subscribe(() => {
         this.showSuccess('Registro eliminado correctamente.');
         this.loadRegistros();
+      }, (error: unknown) => {
+        this.showError(error);
       });
   }
 
@@ -98,7 +105,9 @@ export class RegistroListComponent implements OnInit {
     this.registroService
       .obtenerTodos()
       .pipe(finalize(() => this.isLoading.set(false)))
-      .subscribe((registros) => this.registros.set(registros));
+      .subscribe((registros) => this.registros.set(registros), (error: unknown) => {
+        this.showError(error);
+      });
   }
 
   private openRegistroDialog(data: RegistroDialogData = {}) {
@@ -118,6 +127,19 @@ export class RegistroListComponent implements OnInit {
       duration: 3000,
       horizontalPosition: 'end',
       verticalPosition: 'top'
+    });
+  }
+  private showError(error: unknown): void {
+    const message =
+      error instanceof ApiResponseError
+        ? error.message
+        : 'Ocurrió un error al comunicarse con el servidor.';
+
+    this.snackBar.open(message, 'Cerrar', {
+      duration: 5000,
+      horizontalPosition: 'end',
+      verticalPosition: 'top',
+      panelClass: 'error-snackbar'
     });
   }
 }

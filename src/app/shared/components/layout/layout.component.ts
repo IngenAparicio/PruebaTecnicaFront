@@ -30,7 +30,7 @@ interface NavItem {
 export class LayoutComponent {
   readonly isSidebarOpen = signal(false);
   readonly navItems: NavItem[] = [
-    { label: 'Inicio', icon: 'dashboard', route: '/' },
+    { label: 'Auditorías', icon: 'dashboard', route: '/' },
     { label: 'Página 2', icon: 'description', route: '/pagina-2' },
     { label: 'Página 3', icon: 'folder_open', route: '/pagina-3' }
   ];

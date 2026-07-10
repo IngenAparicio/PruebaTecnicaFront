@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, map, tap } from 'rxjs';
 import { ApiService } from '../../../core/services/api.service';
 import { Registro, RegistroPayload } from '../models/registro.model';
-import { ResponseData } from '../models/response.model';
+
 
 @Injectable({ providedIn: 'root' })
 export class RegistroService {
@@ -10,15 +10,12 @@ export class RegistroService {
   private readonly controller = 'atenciones';
 
   obtenerTodos(): Observable<Registro[]> {
-  return this.apiService
-    .get<ResponseData<Registro[]>>(this.controller, 'auditoria')
-    .pipe(
-      tap(response => console.log(response)),
-      map(response =>
-        response.data.map(registro => this.normalizeRegistro(registro))
-      )
-    );
-}
+    return this.apiService
+      .get<Registro[]>(this.controller, 'auditoria')
+      .pipe(
+        tap(response => console.log(response)),
+        map((registros) => registros.map((registro) => this.normalizeRegistro(registro))));
+  }
 
   obtenerUno(id: number): Observable<Registro> {
     return this.apiService
@@ -35,7 +32,10 @@ export class RegistroService {
   actualizar(registro: RegistroPayload): Observable<Registro> {
     return this.apiService
       .put<Registro, RegistroPayload>(this.controller, 'Actualizar', registro)
-      .pipe(map((updated) => this.normalizeRegistro(updated)));
+      .pipe(
+        tap((updated) => console.log(updated)),
+        map((updated) => this.normalizeRegistro(updated))
+      );
   }
 
   eliminar(id: number): Observable<void> {

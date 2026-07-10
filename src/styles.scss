@@ -19,3 +19,9 @@ body {
 .mat-mdc-dialog-surface {
   border-radius: 8px !important;
 }
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #b42318;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+}
